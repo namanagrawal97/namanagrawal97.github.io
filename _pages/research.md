@@ -5,6 +5,9 @@ permalink: /research/
 author_profile: true
 ---
 
+**New to fly research?** I put together a [training guide for *Drosophila* neuroscience](/drosophila/): theory, everyday lab skills, review papers, protocols and computational tools.
+{: .notice--info}
+
 ## PhD Thesis
 [Linster Lab](https://cplab.net/) | Cornell University | 2021-
 I work on analyzing neural signals recorded from rats as they solve tasks related to olfaction and memory.

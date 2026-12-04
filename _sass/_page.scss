@@ -399,3 +399,33 @@
   font-size: $type-size-6;
   text-transform: uppercase;
 }
+
+/*
+   Collapsible sections (<details>), e.g. the Drosophila training page
+   ========================================================================== */
+
+.page__content details {
+  margin: 0 0 1em;
+  padding: 0.5em 1em;
+  border: 1px solid $light-gray;
+  border-radius: $border-radius;
+
+  > summary {
+    cursor: pointer;
+    font-size: 1.1em;
+    padding: 0.25em 0;
+  }
+
+  &[open] > summary {
+    margin-bottom: 0.5em;
+    border-bottom: 1px solid $light-gray;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    border-color: #3a3f44; // $dark-border (defined later in _dark.scss)
+
+    &[open] > summary {
+      border-bottom-color: #3a3f44;
+    }
+  }
+}
