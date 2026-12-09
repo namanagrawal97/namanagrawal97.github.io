@@ -47,25 +47,6 @@
   min-width: 0;
 }
 
-.landing__photo {
-  flex: 1 1 100%;
-  margin: 0;
-
-  img {
-    display: block;
-    width: 100%;
-    height: auto;
-    border-radius: 8px;
-  }
-
-  figcaption {
-    margin-top: 0.5em;
-    font-family: $sans-serif;
-    font-size: 0.8em;
-    color: var(--l-muted);
-  }
-}
-
 .landing__eyebrow {
   margin: 0 0 0.5em;
   font-family: $sans-serif;
@@ -121,36 +102,101 @@
   &:hover { opacity: 0.9; color: var(--l-on-accent); }
 }
 
-/* Awards */
-.landing__awards {
+/* Recognition: photo carousel + awards */
+.landing__recognition {
   display: flex;
   flex-direction: column;
-  gap: 0.6em;
+  gap: 1.25em;
+
+  .landing__h2 { margin-bottom: 0; }
 }
 
-.landing__award {
+.landing__carousel {
+  position: relative;
+  max-width: 640px;
+}
+
+.landing__carousel-track {
   display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.75em 1.25em;
-  padding: 1.1em 1.4em;
-  border: 1px solid var(--l-border);
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  scrollbar-width: none;
   border-radius: 8px;
-  background: var(--l-soft);
-  font-family: $sans-serif;
 
-  svg { color: var(--l-accent); flex: none; }
-  a { font-size: 0.85em; font-weight: 600; }
+  &::-webkit-scrollbar { display: none; }
+
+  &:focus-visible { outline: 2px solid var(--l-accent); outline-offset: 2px; }
+
+  @media (prefers-reduced-motion: reduce) { scroll-behavior: auto; }
 }
 
-.landing__award-text {
-  flex: 1 1 280px;
-  display: flex;
-  flex-direction: column;
-  gap: 0.2em;
-  font-size: 0.95em;
+.landing__slide {
+  flex: 0 0 100%;
+  margin: 0;
+  scroll-snap-align: start;
 
-  span { font-size: 0.85em; color: var(--l-muted); }
+  img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 3 / 2;
+    object-fit: cover;
+    border-radius: 8px;
+  }
+
+  figcaption {
+    margin-top: 0.5em;
+    font-family: $sans-serif;
+    font-size: 0.8em;
+    color: var(--l-muted);
+  }
+}
+
+/* Arrows sit over the photo: this layer has the photo's exact box (full width, 3:2) */
+.landing__carousel-nav {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  aspect-ratio: 3 / 2;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 0.6em;
+  pointer-events: none; /* clicks pass through to the photo, except on the controls */
+}
+
+.landing .landing__carousel-btn {
+  pointer-events: auto;
+  width: 40px;
+  height: 40px;
+  padding: 0 0 3px;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.5);
+  color: #fff;
+  font-size: 1.6em;
+  line-height: 1;
+  cursor: pointer;
+  transition: background 0.2s;
+
+  &:hover,
+  &:focus-visible { background: rgba(0, 0, 0, 0.75); }
+
+  &:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+}
+
+.landing__carousel-count {
+  position: absolute;
+  bottom: 0.6em;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 0.15em 0.6em;
+  border-radius: 999px;
+  background: rgba(0, 0, 0, 0.5);
+  color: #fff;
+  font-family: $sans-serif;
+  font-size: 0.75em;
 }
 
 /* Section headings */

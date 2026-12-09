@@ -10,6 +10,11 @@ redirect_from:
 {% include base_path %}
 <div class="landing">
 
+<section class="landing__intro">
+  <h1 class="landing__headline">Neuroscience Educator</h1>
+  <p class="landing__lede">Through teaching, I try to make my students curious about the world, and themselves.</p>
+</section>
+
 <section aria-labelledby="how">
   <div class="landing__row">
     <h2 id="how" class="landing__h2">How I teach</h2>
@@ -36,44 +41,11 @@ redirect_from:
 
 <section class="landing__hero">
 <div class="landing__hero-text">
-  <p class="landing__eyebrow">Neuroscience educator</p>
-  <p class="landing__lede">Through teaching, I try to make my students curious about the world, and themselves.</p>
   <div class="landing__actions">
     <a class="landing__btn landing__btn--primary" href="{{ base_path }}/teaching/">Teaching portfolio</a>
     <a class="landing__btn" href="{{ base_path }}/files/Naman_CV.pdf">CV (PDF)</a>
   </div>
 </div>
-<figure class="landing__photo">
-  <img src="{{ base_path }}/images/a7406733_copy_0.jpg" alt="Naman Agrawal holding the Cornelia Ye Outstanding International Teaching Assistant Award certificate, with fellow awardees and CTI staff">
-  <figcaption>Receiving the Cornelia Ye Award, 2026, given to one domestic and one international graduate TA at Cornell</figcaption>
-</figure>
-</section>
-
-<section class="landing__awards" aria-label="Awards and recognition">
-  <div class="landing__award">
-    <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="9" r="6"></circle><path d="M8.5 14 7 22l5-3 5 3-1.5-8"></path></svg>
-    <div class="landing__award-text">
-      <strong>Cornelia Ye Outstanding International Teaching Assistant Award, 2026</strong>
-      <span>Center for Teaching Innovation, Cornell</span>
-    </div>
-    <a href="https://news.cornell.edu/stories/2026/07/cti-announces-2026-winners-ye-awards-graduate-achievements-teaching"></a>
-  </div>
-  <div class="landing__award">
-    <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="9" r="6"></circle><path d="M8.5 14 7 22l5-3 5 3-1.5-8"></path></svg>
-    <div class="landing__award-text">
-      <strong>CTI Graduate Teaching Fellow</strong>
-      <span>Center for Teaching Innovation, Cornell</span>
-    </div>
-    <a href="https://news.cornell.edu/stories/2026/05/cti-graduate-teaching-fellows-program-marks-its-fifteenth-year"></a>
-  </div>
-  <div class="landing__award">
-    <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="9" r="6"></circle><path d="M8.5 14 7 22l5-3 5 3-1.5-8"></path></svg>
-    <div class="landing__award-text">
-      <strong>SABER-East Travel Award</strong>
-      <span>Society for the Advancement of Biology Education Research</span>
-    </div>
-    <a href="https://saberbio.wildapricot.org/Past-East-Meetings"></a>
-  </div>
 </section>
 
 <section aria-labelledby="courses">
@@ -102,4 +74,51 @@ redirect_from:
   <a href="{{ base_path }}/research/">More about my research</a>
 </section>
 
+<section class="landing__recognition" aria-labelledby="recognition">
+  <h2 id="recognition" class="landing__h2">Recognition</h2>
+
+  {% assign slides = site.data.carousel %}
+  <div class="landing__carousel" aria-roledescription="carousel" aria-label="Photos">
+    <div class="landing__carousel-track" tabindex="0">
+      {% for slide in slides %}
+      <figure class="landing__slide" aria-roledescription="slide" aria-label="{{ forloop.index }} of {{ slides.size }}">
+        {% if slide.link %}<a href="{{ slide.link }}" target="_blank" rel="noopener">{% endif %}
+        <img src="{{ base_path }}/images/{{ slide.image }}" alt="{{ slide.alt }}" loading="lazy">
+        {% if slide.link %}</a>{% endif %}
+        {% if slide.caption or slide.link %}<figcaption>{{ slide.caption }}{% if slide.link %} <a href="{{ slide.link }}" target="_blank" rel="noopener">Read more&nbsp;&#8599;</a>{% endif %}</figcaption>{% endif %}
+      </figure>
+      {% endfor %}
+    </div>
+    {% if slides.size > 1 %}
+    <div class="landing__carousel-nav">
+      <button type="button" class="landing__carousel-btn" data-dir="-1" aria-label="Previous photo">&#8249;</button>
+      <span class="landing__carousel-count" aria-live="polite">1 / {{ slides.size }}</span>
+      <button type="button" class="landing__carousel-btn" data-dir="1" aria-label="Next photo">&#8250;</button>
+    </div>
+    {% endif %}
+  </div>
+</section>
+
 </div>
+
+<script>
+(function () {
+  document.querySelectorAll('.landing__carousel').forEach(function (c) {
+    var track = c.querySelector('.landing__carousel-track');
+    var slides = track.children;
+    var count = c.querySelector('.landing__carousel-count');
+    if (!count) return;
+    function current() { return Math.round(track.scrollLeft / track.clientWidth); }
+    function go(i) {
+      i = (i + slides.length) % slides.length;           // wrap around
+      track.scrollTo({ left: i * track.clientWidth, behavior: 'smooth' });
+    }
+    c.querySelectorAll('.landing__carousel-btn').forEach(function (b) {
+      b.addEventListener('click', function () { go(current() + Number(b.dataset.dir)); });
+    });
+    track.addEventListener('scroll', function () {
+      count.textContent = (current() + 1) + ' / ' + slides.length;
+    }, { passive: true });
+  });
+})();
+</script>

@@ -1,0 +1,21 @@
+# Photos for the homepage "Recognition" carousel, shown in this order.
+# To add one: put the file in /images/ and copy the three lines below.
+#   image   : file name inside /images/
+#   alt     : what the photo shows, for screen readers
+#   caption : text shown under the photo
+#   link    : (optional) web page to open when the photo or "Read more" is clicked
+
+- image: 01_cornelia_ye.jpg
+  alt: "Naman Agrawal holding the Cornelia Ye Outstanding International Teaching Assistant Award certificate, with fellow awardees and CTI staff"
+  caption: "Receiving the Cornelia Ye Award, 2026, given to one domestic and one international graduate TA at Cornell"
+  link: "https://news.cornell.edu/stories/2026/07/cti-announces-2026-winners-ye-awards-graduate-achievements-teaching"
+
+- image: 02_cti_fellow.jpg
+  alt: "Naman Agrawal (bottom right) standing with other CTI fellows"
+  caption: "CTI Graduate teaching fellows, 2025-26"
+  link: "https://news.cornell.edu/stories/2026/05/cti-graduate-teaching-fellows-program-marks-its-fifteenth-year"
+
+- image: 03_saber_east.jpg
+  alt: "Naman Agrawal in front of a poster"
+  caption: "SABER EAST Travel Award recipient 2026, which allowed me to present my teaching module on Perceptrons"
+  link: "https://saberbio.wildapricot.org/Past-East-Meetings"
