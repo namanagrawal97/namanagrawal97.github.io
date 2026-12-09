@@ -82,9 +82,7 @@ redirect_from:
     <div class="landing__carousel-track" tabindex="0">
       {% for slide in slides %}
       <figure class="landing__slide" aria-roledescription="slide" aria-label="{{ forloop.index }} of {{ slides.size }}">
-        {% if slide.link %}<a href="{{ slide.link }}" target="_blank" rel="noopener">{% endif %}
         <img src="{{ base_path }}/images/{{ slide.image }}" alt="{{ slide.alt }}" loading="lazy">
-        {% if slide.link %}</a>{% endif %}
         {% if slide.caption or slide.link %}<figcaption>{{ slide.caption }}{% if slide.link %} <a href="{{ slide.link }}" target="_blank" rel="noopener">Read more&nbsp;&#8599;</a>{% endif %}</figcaption>{% endif %}
       </figure>
       {% endfor %}
