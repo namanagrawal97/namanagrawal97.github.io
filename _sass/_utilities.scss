@@ -315,6 +315,11 @@ body:hover .visually-hidden button {
   .fa-xing-square {
     color: $xing-color;
   }
+
+  /* monochrome: every icon takes its link's text colour, so it follows light/dark mode */
+  i[class*="fa-"] {
+    color: inherit;
+  }
 }
 
 

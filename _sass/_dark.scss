@@ -83,6 +83,11 @@ $dark-link-hover    : #a3dcec;
     background: $dark-bg-raised;
     border-color: $dark-border;
 
+    /* desktop: plain list, no box (mobile keeps the dropdown panel) */
+    @include breakpoint($large) {
+      background: transparent;
+    }
+
     &:after {
       border-color: $dark-bg-raised transparent;
     }
