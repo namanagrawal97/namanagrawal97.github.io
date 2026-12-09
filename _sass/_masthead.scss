@@ -37,12 +37,34 @@
 }
 
 .masthead__menu {
+  display: flex;
+  align-items: center;
+
+  /* nav links fill the remaining space and sit at the right edge */
+  .greedy-nav {
+    flex: 1 1 auto;
+    min-width: 0;
+    display: flex;
+    justify-content: flex-end;
+  }
 
   ul {
     margin: 0;
     padding: 0;
     clear: both;
     list-style-type: none;
+  }
+}
+
+.masthead__title {
+  flex: 0 0 auto;
+  padding: 0.5rem 2em 0.5rem 0;
+  font-weight: 700;
+  white-space: nowrap;
+  color: $masthead-link-color;
+
+  &:hover {
+    color: $masthead-link-color-hover;
   }
 }
 

@@ -201,20 +201,17 @@
     cursor: pointer;
   }
 
+  /* leave room for the overflow button when it is shown */
+  button:not(.hidden) ~ .visible-links {
+    margin-right: 3.5rem;
+  }
+
   .visible-links {
     display: table;
 
     li {
       display: table-cell;
       vertical-align: middle;
-
-      &:first-child {
-        font-weight: bold;
-
-        a {
-          margin-left: 0;
-        }
-      }
 
       &:last-child {
         a {
