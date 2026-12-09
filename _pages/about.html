@@ -110,7 +110,7 @@ redirect_from:
     if (!count) return;
     function current() { return Math.round(track.scrollLeft / track.clientWidth); }
     function go(i) {
-      i = (i + slides.length) % slides.length;           // wrap around
+      i = (i + slides.length) % slides.length;
       track.scrollTo({ left: i * track.clientWidth, behavior: 'smooth' });
     }
     c.querySelectorAll('.landing__carousel-btn').forEach(function (b) {
