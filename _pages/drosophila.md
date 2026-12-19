@@ -1,7 +1,9 @@
 ---
 layout: single
 title: "Training in Drosophila Neuroscience"
-permalink: /drosophila/
+permalink: /mentoring/drosophila/
+redirect_from:
+  - /drosophila/
 author_profile: true
 ---
 
@@ -184,3 +186,5 @@ How does DeepLabCut work?
 1. [FlyBase](https://flybase.org/): your one-stop solution for everything fly related.
 2. [A simple introduction to *Drosophila* genetics](https://www.ceolas.org/fly/intro.html)
 3. [Viewing and ordering SplitGAL4 lines](https://splitgal4.janelia.org/cgi-bin/splitgal4.cgi)
+
+[← Back to Mentoring](/mentoring/)

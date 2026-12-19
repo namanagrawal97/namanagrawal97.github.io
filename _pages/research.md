@@ -5,7 +5,7 @@ permalink: /research/
 author_profile: true
 ---
 
-**New to fly research?** I put together a [training guide for *Drosophila* neuroscience](/drosophila/): theory, everyday lab skills, review papers, protocols and computational tools.
+**New to fly research?** I put together a [training guide for *Drosophila* neuroscience](/mentoring/drosophila/): theory, everyday lab skills, review papers, protocols and computational tools.
 {: .notice--info}
 
 ## PhD Thesis
