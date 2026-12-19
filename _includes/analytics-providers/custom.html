@@ -1,3 +1,8 @@
 <!-- start custom analytics snippet -->
-
+{% if site.analytics.goatcounter_code %}
+<!-- GoatCounter: privacy-friendly, cookie-free visit counts. Dashboard is private.
+     To stop counting your own visits on a device, open the site once with #toggle-goatcounter at the end of the URL. -->
+<script data-goatcounter="https://{{ site.analytics.goatcounter_code }}.goatcounter.com/count"
+        async src="//gc.zgo.at/count.js"></script>
+{% endif %}
 <!-- end custom analytics snippet -->
